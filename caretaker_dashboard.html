@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caretaker Dashboard - Serenor</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="caretaker-dashboard-body">
+
+    <button class="caretaker-mobile-toggle" id="caretaker-mobile-toggle" aria-controls="caretaker-sidebar" aria-expanded="false">
+        <span class="material-icons">menu</span>
+    </button>
+
+    <div class="caretaker-dashboard-shell">
+
+        <aside class="caretaker-sidebar" id="caretaker-sidebar">
+            <div class="sidebar-logo-container">
+                <img src="generated-image-removebg-preview.png" alt="Serenor Logo">
+                <span class="logo-text">Serenor</span>
+            </div>
+
+            <nav class="caretaker-sidebar-nav">
+                <ul>
+                    <li><a href="caretaker_dashboard.html" class="active" data-tooltip="Dashboard"><span class="material-icons">dashboard</span><span class="nav-text">Dashboard</span></a></li>
+                    <li><a href="#" data-tooltip="Patients Overview"><span class="material-icons">groups</span><span class="nav-text">Patients Overview</span></a></li>
+                    <li><a href="#" data-tooltip="Emergency Alerts"><span class="material-icons">notifications_active</span><span class="nav-text">Emergency Alerts</span><span class="notification-badge alert-red">3</span></a></li>
+                    <li><a href="#" data-tooltip="Scheduler"><span class="material-icons">event_note</span><span class="nav-text">Scheduler</span></a></li>
+                    <li><a href="#" data-tooltip="Medicine Alerts"><span class="material-icons">medical_services</span><span class="nav-text">Medicine Alerts</span><span class="notification-badge">2</span></a></li>
+                    <li><a href="#" data-tooltip="Care Log"><span class="material-icons">description</span><span class="nav-text">Care Log</span></a></li>
+                    <li><a href="#" data-tooltip="Health Insights"><span class="material-icons">insights</span><span class="nav-text">Health Insights</span></a></li>
+                    <li><a href="#" data-tooltip="Patient Location"><span class="material-icons">location_on</span><span class="nav-text">Patient Location</span></a></li>
+                    <li><a href="#" data-tooltip="Reports"><span class="material-icons">assessment</span><span class="nav-text">Reports</span></a></li>
+                    <li><a href="#" data-tooltip="Chat"><span class="material-icons">chat</span><span class="nav-text">Chat</span></a></li>
+                    <li><a href="#" data-tooltip="Community"><span class="material-icons">forum</span><span class="nav-text">Community</span></a></li>
+                    <li class="logout-item"><a href="#" id="caretaker-logout-button" data-tooltip="Log Out"><span class="material-icons">logout</span><span class="nav-text">Log Out</span></a></li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-pro-ad caretaker-pro-ad">
+                <div class="pro-ad-icon"><span class="material-icons">workspace_premium</span></div>
+                <h3>Serenor Pro</h3>
+                <p>Advanced tools for caregivers.</p>
+                <button class="btn-primary">Learn More</button>
+            </div>
+             <button class="btn-toggle-sidebar" id="sidebarToggle">
+                <span class="material-icons">chevron_left</span>
+                <span class="nav-text">Collapse Sidebar</span>
+            </button>
+        </aside>
+
+        <main class="caretaker-main-content" id="caretakerMainContent">
+
+            <header class="caretaker-main-header">
+                <div class="header-left">
+                    <h1>Caretaker Dashboard</h1>
+                    <p class="header-subtitle">Patient Health Analysis</p>
+                </div>
+                <div class="header-center search-bar">
+                    <span class="material-icons">search</span>
+                    <input type="text" placeholder="Search patients or alerts...">
+                </div>
+                <div class="header-right">
+                    <div class="patient-selector-ct">
+                        <label for="caretaker-patient-selector">Viewing:</label>
+                        <select id="caretaker-patient-selector">
+                            <option value="all">All Patients</option>
+                            <option value="pat123">Alice Johnson</option>
+                            <option value="pat456">Bob Williams</option>
+                            </select>
+                    </div>
+                    <span class="material-icons header-icon">notifications</span>
+                    <div class="user-info profile-dropdown">
+                         <div class="profile-dropdown-toggle">
+                            <img src="https://via.placeholder.com/45" alt="User Avatar" class="user-avatar profile-img">
+                             <div>
+                                <span class="profile-name user-name" id="caretaker-welcome-message">Caretaker Name</span>
+                                <span class="profile-role">Caretaker</span>
+                            </div>
+                            <span class="material-icons">arrow_drop_down</span>
+                        </div>
+                        <div class="profile-dropdown-menu">
+                            <a href="#">Profile</a>
+                            <a href="#">Settings</a>
+                            <a href="#" id="dropdown-logout-button">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="caretaker-content-grid">
+
+                <div class="caretaker-card stat-card ct-stat-patients">
+                    <div class="stat-icon"><span class="material-icons">groups</span></div>
+                    <div class="stat-details">
+                        <p class="stat-label">Total Patients</p>
+                        <h2 class="stat-value">5</h2>
+                        <span class="stat-change text-muted">2 Active Alerts</span>
+                    </div>
+                </div>
+                <div class="caretaker-card stat-card ct-stat-alerts">
+                    <div class="stat-icon"><span class="material-icons">notifications_active</span></div>
+                    <div class="stat-details">
+                        <p class="stat-label">Unresolved Alerts</p>
+                        <h2 class="stat-value">3</h2>
+                        <span class="stat-change text-red">-1 since yesterday</span>
+                    </div>
+                </div>
+                 <div class="caretaker-card stat-card ct-stat-meds">
+                    <div class="stat-icon"><span class="material-icons">medication</span></div>
+                    <div class="stat-details">
+                        <p class="stat-label">Missed Meds (Today)</p>
+                        <h2 class="stat-value">1</h2>
+                        <span class="stat-change text-orange">Action Required</span>
+                    </div>
+                </div>
+                <div class="caretaker-card stat-card ct-stat-appointments">
+                    <div class="stat-icon"><span class="material-icons">event</span></div>
+                    <div class="stat-details">
+                        <p class="stat-label">Upcoming Visits</p>
+                        <h2 class="stat-value">4</h2>
+                        <span class="stat-change text-blue">Next: Alice J. Today</span>
+                    </div>
+                </div>
+
+                <div class="caretaker-card patient-overview-card full-width-grid-col-2">
+                    <h3 class="caretaker-card-title">Patient Overview</h3>
+                    <div class="patient-cards-container">
+                        <div class="mini-patient-card">
+                            <img src="https://via.placeholder.com/45/A0C4FF/1E3561?text=AJ" alt="Patient Avatar">
+                            <div class="patient-info">
+                                <h4>Alice Johnson</h4>
+                                <p>Tremor: Mild</p>
+                            </div>
+                            <span class="material-icons status-dot status-green" title="Status OK">fiber_manual_record</span>
+                        </div>
+                        <div class="mini-patient-card alert-card"> <img src="https://via.placeholder.com/45/FFCDD2/C62828?text=CB" alt="Patient Avatar">
+                            <div class="patient-info">
+                                <h4>Charlie Brown</h4>
+                                <p class="alert-text"><strong>Missed Meds!</strong></p>
+                            </div>
+                            <span class="material-icons status-dot status-red" title="Alert">fiber_manual_record</span>
+                        </div>
+                         <div class="mini-patient-card">
+                            <img src="https://via.placeholder.com/45/FFF9C4/795548?text=BW" alt="Patient Avatar">
+                            <div class="patient-info">
+                                <h4>Bob Williams</h4>
+                                <p>Tremor: Moderate</p>
+                            </div>
+                            <span class="material-icons status-dot status-orange" title="Needs Check">fiber_manual_record</span>
+                        </div>
+                        <button class="btn-secondary add-patient-btn"><span class="material-icons">add</span> Add Patient</button>
+                    </div>
+                </div>
+
+                <div class="caretaker-card alerts-feed-card">
+                    <h3 class="caretaker-card-title">Emergency Alerts Feed</h3>
+                    <div class="alert-item">
+                        <p><strong>SOS Alert</strong> from Charlie Brown!</p>
+                        <span>5 mins ago</span>
+                        <button class="btn-small btn-resolve">Resolve</button>
+                    </div>
+                     <div class="alert-item">
+                        <p><strong>Medicine Alert:</strong> Alice Johnson missed Meds</p>
+                        <span>15 mins ago</span>
+                        <button class="btn-small btn-resolve">Resolve</button>
+                    </div>
+                    <div class="alert-item resolved">
+                        <p><strong>SOS Alert</strong> from David Lee (Resolved)</p>
+                        <span>1 hour ago</span>
+                         <span class="material-icons resolved-icon">check_circle</span>
+                    </div>
+                    <a href="#" class="view-all-link">View All Alerts</a>
+                </div>
+
+                 <div class="caretaker-card chart-card full-width-grid-col-2">
+                    <div class="chart-header">
+                        <h3 class="caretaker-card-title chart-title">Health Insights: Overall Patient Trends</h3>
+                         <select>
+                            <option>Weekly</option>
+                            <option>Monthly</option>
+                        </select>
+                    </div>
+                    <div class="chart-placeholder">
+                        <p>Chart showing combined patient trends (e.g., adherence, tremor avg)</p>
+                        </div>
+                </div>
+
+                <div class="caretaker-card scheduler-card">
+                    <h3 class="caretaker-card-title">Upcoming Schedule</h3>
+                     <div class="appointment-item">
+                        <span class="material-icons icon-blue">event</span>
+                        <div class="app-details">
+                            <strong>Alice J - Therapy Session</strong>
+                            <span>Today, 2:00 PM</span>
+                        </div>
+                        <button class="btn-small">Details</button>
+                    </div>
+                    <div class="appointment-item">
+                        <span class="material-icons icon-green">event</span>
+                        <div class="app-details">
+                            <strong>Bob W - Doctor Checkup</strong>
+                            <span>Tomorrow, 10:00 AM</span>
+                        </div>
+                         <button class="btn-small">View</button>
+                    </div>
+                    <a href="#" class="view-all-link">View Full Calendar</a>
+                </div>
+
+                <div class="caretaker-card care-log-card">
+                    <h3 class="caretaker-card-title">Add Care Log Entry</h3>
+                     <div class="form-group">
+                        <label for="care-log-patient">For Patient:</label>
+                        <select id="care-log-patient">
+                            <option value="">-- Select --</option>
+                            <option value="alice">Alice Johnson</option>
+                            <option value="bob">Bob Williams</option>
+                            <option value="charlie">Charlie Brown</option>
+                        </select>
+                    </div>
+                    <textarea placeholder="Add observations or notes..." rows="3"></textarea>
+                    <button class="btn-primary" style="margin-top: 0.5rem;">Add Note</button>
+                    <a href="#" class="view-all-link" style="margin-top: 0.8rem;">View Full Log</a>
+                </div>
+
+                 <div class="caretaker-card reports-card">
+                    <h3 class="caretaker-card-title">Reports Generator</h3>
+                    <div class="form-group">
+                        <label for="report-patient-ct">Select Patient:</label>
+                        <select id="report-patient-ct">
+                            <option value="">-- Select --</option>
+                            <option value="alice">Alice Johnson</option>
+                            <option value="bob">Bob Williams</option>
+                            <option value="charlie">Charlie Brown</option>
+                        </select>
+                    </div>
+                    <button class="btn-primary full-width-btn">Generate Weekly Summary</button>
+                </div>
+
+                 <div class="caretaker-card location-card">
+                     <h3 class="caretaker-card-title">Patient Location</h3>
+                     <div class="map-placeholder">
+                         <p>Map Placeholder</p>
+                         <span class="material-icons" style="font-size: 48px; color: #ccc;">map</span>
+                     </div>
+                     <a href="#" class="view-all-link">View Details</a>
+                </div>
+
+                 <div class="caretaker-card chat-community-card">
+                    <h3 class="caretaker-card-title">Chat & Community</h3>
+                    <button class="btn-primary full-width-btn" style="margin-bottom: 0.8rem;">
+                        <span class="material-icons">chat</span> Message Patient
+                    </button>
+                    <button class="btn-secondary full-width-btn">
+                         <span class="material-icons">forum</span> Go to Forum
+                    </button>
+                </div>
+
+            </section> </main>
+    </div>
+
+    <script src="caretaker_dashboard.js" defer></script>
+</body>
+</html>

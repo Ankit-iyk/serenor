@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard - Serenor</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="doctor-dashboard-body"> <div class="doctor-dashboard-shell">
+
+        <aside class="doctor-sidebar" id="doctor-sidebar">
+            <div class="sidebar-logo">
+                <img src="generated-image-removebg-preview.png" alt="Serenor Icon">
+            </div>
+            <nav class="doctor-sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="doctor_dashboard.html" class="active" data-tooltip="Dashboard">
+                            <span class="material-icons">dashboard</span>
+                            <span class="nav-text">Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" data-tooltip="Calendar"> <span class="material-icons">event</span>
+                            <span class="nav-text">Calendar</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" data-tooltip="Community Hub"> <span class="material-icons">forum</span>
+                            <span class="nav-text">Community Hub</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" id="doctor-logout-button" data-tooltip="Logout">
+                            <span class="material-icons">logout</span>
+                            <span class="nav-text">Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <button class="mobile-sidebar-toggle" id="mobile-doctor-nav-toggle" style="display: none;">
+             <span class="material-icons">menu</span>
+        </button>
+
+        <main class="doctor-main-content">
+
+            <div class="doctor-header-bar">
+                <div class="patient-selector">
+                     <label for="doctor-patient-selector">Viewing Patient:</label>
+                     <select id="doctor-patient-selector">
+                        <option value="">-- Select Patient --</option>
+                        </select>
+                </div>
+                <h1 class="header-title-doctor">Patient Health Overview</h1>
+                <div class="header-right-doctor">
+                    <span class="current-date-doctor" id="current-date-doctor">Loading Date...</span>
+                    <span class="material-icons">notifications</span>
+                </div>
+            </div>
+
+            <div class="doctor-vitals-grid patient-metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon heart">❤</div>
+                    <div class="metric-details">
+                        <p class="metric-label">Heart Rate</p>
+                        <h2 class="metric-value"><span id="doc-heart-rate">--</span> <span class="unit">bpm</span></h2>
+                        <span class="metric-status status-normal">Normal</span>
+                    </div>
+                </div>
+                 <div class="metric-card">
+                    <div class="metric-icon temp">🌡️</div>
+                    <div class="metric-details">
+                        <p class="metric-label">Body Temp</p>
+                        <h2 class="metric-value"><span id="doc-temp">--</span> <span class="unit">°C</span></h2>
+                        <span class="metric-status status-normal">Normal</span>
+                    </div>
+                </div>
+                 <div class="metric-card">
+                    <div class="metric-icon sugar">🍬</div> <div class="metric-details">
+                        <p class="metric-label">Blood Sugar</p>
+                        <h2 class="metric-value"><span id="doc-sugar">--</span> <span class="unit">mg/dL</span></h2>
+                        <span class="metric-status status-normal">Stable</span>
+                    </div>
+                 </div>
+                 <div class="metric-card">
+                    <div class="metric-icon o2">💧</div>
+                    <div class="metric-details">
+                        <p class="metric-label">O₂ Level</p>
+                        <h2 class="metric-value"><span id="doc-o2">--</span> <span class="unit">%</span></h2>
+                        <span class="metric-status status-normal">Normal</span>
+                    </div>
+                </div>
+                 <div class="metric-card">
+                    <div class="metric-icon tremor">✋</div> <div class="metric-details">
+                        <p class="metric-label">Tremor Freq</p>
+                        <h2 class="metric-value"><span id="doc-tremor">--</span> <span class="unit">Hz</span></h2>
+                        <span class="metric-status status-normal">Mild</span>
+                    </div>
+                 </div>
+            </div>
+
+            <div class="doctor-graph-area">
+                <div class="doctor-graph-tabs">
+                    <button class="tab-button active" data-target="hr-graph-doc">Heart Rate</button>
+                    <button class="tab-button" data-target="temp-graph-doc">Temp</button>
+                    <button class="tab-button" data-target="sugar-graph-doc">Sugar</button>
+                    <button class="tab-button" data-target="o2-graph-doc">O₂</button>
+                    <button class="tab-button" data-target="tremor-graph-doc">Tremor</button>
+                </div>
+                <div class="doctor-graph-card">
+                    <div class="doctor-graph-header">
+                        <h2 id="graph-title-doc">Heart Rate Trend</h2>
+                        <select id="graph-filter-doc">
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                        </select>
+                    </div>
+                    <div class="doctor-graph-container">
+                        <canvas id="doctorHealthChart"></canvas>
+                        <p id="doc-chart-placeholder" style="display:none; text-align:center; color:#999;">Chart will load here.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="doctor-improvement-section">
+                <div class="improvement-list-card">
+                    <h3 class="improved"><span class="material-icons">check_circle_outline</span> Improved Conditions</h3>
+                    <ul class="improvement-list" id="improved-list">
+                        <li><span class="metric-name">Tremor stability</span> <span class="metric-change change-positive">+10%</span></li>
+                        </ul>
+                </div>
+                 <div class="improvement-list-card">
+                    <h3 class="attention"><span class="material-icons">warning_amber</span> Conditions Needing Attention</h3>
+                     <ul class="improvement-list" id="attention-list">
+                         <li><span class="metric-name">O₂ drops during sleep</span> <span class="metric-change change-negative">-3% avg</span></li>
+                         </ul>
+                </div>
+            </div>
+
+            </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="doctor_common.js" defer></script>
+    <script src="doctor_dashboard.js" defer></script>
+</body>
+</html>

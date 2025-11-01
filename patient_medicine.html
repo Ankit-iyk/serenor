@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine Alerts - Serenor</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="patient-dashboard-body">
+    <div class="patient-dashboard-shell">
+        <aside class="patient-sidebar" id="patient-sidebar">
+             <div class="sidebar-logo"><img src="generated-image-removebg-preview.png" alt="Serenor Icon"></div>
+             <nav class="patient-sidebar-nav"><ul>
+                 <li><a href="patient_dashboard.html" data-tooltip="Dashboard"><span class="material-icons">home</span><span class="nav-text">Dashboard</span></a></li>
+                 <li><a href="patient_medicine.html" data-tooltip="Medicine Alerts" class="active"><span class="material-icons">medication</span><span class="nav-text">Medicine Alerts</span></a></li>
+                 <li><a href="patient_assistant.html" data-tooltip="AI Assistant"><span class="material-icons">smart_toy</span><span class="nav-text">AI Assistant</span></a></li>
+                 <li><a href="patient_appointments.html" data-tooltip="Appointments"><span class="material-icons">event</span><span class="nav-text">Appointments</span></a></li>
+                 <li><a href="patient_therapy.html" data-tooltip="Therapy Sessions"><span class="material-icons">self_improvement</span><span class="nav-text">Therapy Sessions</span></a></li>
+                 <li><a href="#" id="patient-logout-button" data-tooltip="Logout"><span class="material-icons">door_back</span><span class="nav-text">Logout</span></a></li>
+             </ul></nav>
+        </aside>
+        <button class="mobile-sidebar-toggle" id="mobile-patient-nav-toggle" style="display: none;"><span class="material-icons">menu</span></button>
+
+        <main class="patient-main-content">
+            <div class="patient-header-bar">
+                <div class="header-title">
+                    <h1>Medicine Alerts</h1>
+                    <p>Manage your daily medication reminders.</p>
+                </div>
+                 <div class="header-icons">
+                    <span class="material-icons">search</span>
+                    <span class="material-icons">notifications</span>
+                </div>
+            </div>
+
+            <div class="card medicine-management-container">
+                <h2>Your Reminders</h2>
+                <div id="medicine-list-page" class="medicine-list-area">
+                    <div class="medicine-box pending"> <div class="medicine-info">
+                            <span class="medicine-name">Carbidopa-Levodopa</span>
+                            <span class="medicine-time">Scheduled for <strong>08:00 AM</strong></span>
+                            <span class="medicine-status-tag pending-tag">Pending</span>
+                        </div>
+                        <div class="medicine-actions">
+                             <input type="number" min="0" value="15" class="remind-delay" title="Remind me again after (minutes)">
+                             <button class="btn-take-medicine">✅ Take Now</button>
+                        </div>
+                    </div>
+                     <div class="medicine-box taken">
+                        <div class="medicine-info">
+                            <span class="medicine-name">Amantadine</span>
+                            <span class="medicine-time">Taken at <strong>12:05 PM</strong></span>
+                             <span class="medicine-status-tag taken-tag">Taken</span>
+                        </div>
+                        <div class="medicine-actions">
+                             </div>
+                    </div>
+                     <div class="medicine-box missed">
+                        <div class="medicine-info">
+                            <span class="medicine-name">Rasagiline</span>
+                            <span class="medicine-time">Missed dose at <strong>04:00 PM</strong></span>
+                             <span class="medicine-status-tag missed-tag">Missed</span>
+                        </div>
+                         <div class="medicine-actions">
+                             <span class="missed-info">Alert sent</span>
+                        </div>
+                    </div>
+                    </div>
+
+                <button id="add-medicine-box-button" class="btn-add-medicine-page">
+                    <span class="material-icons">add</span> Add New Medicine Reminder
+                </button>
+            </div>
+
+             <button class="patient-sos-button" id="sos-button"><span class="material-icons">warning</span> SOS</button>
+        </main>
+    </div>
+    <script src="patient_common.js" defer></script>
+    </body>
+</html>

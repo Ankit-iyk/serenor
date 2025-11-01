@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Therapy Sessions - Serenor</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="patient-dashboard-body">
+    <div class="patient-dashboard-shell">
+        <aside class="patient-sidebar" id="patient-sidebar">
+             <div class="sidebar-logo"><img src="generated-image-removebg-preview.png" alt="Serenor Icon"></div>
+             <nav class="patient-sidebar-nav"><ul>
+                 <li><a href="patient_dashboard.html" data-tooltip="Dashboard"><span class="material-icons">home</span><span class="nav-text">Dashboard</span></a></li>
+                 <li><a href="patient_medicine.html" data-tooltip="Medicine Alerts"><span class="material-icons">medication</span><span class="nav-text">Medicine Alerts</span></a></li>
+                 <li><a href="patient_assistant.html" data-tooltip="AI Assistant"><span class="material-icons">smart_toy</span><span class="nav-text">AI Assistant</span></a></li>
+                 <li><a href="patient_appointments.html" data-tooltip="Appointments"><span class="material-icons">event</span><span class="nav-text">Appointments</span></a></li>
+                 <li><a href="patient_therapy.html" data-tooltip="Therapy Sessions" class="active"><span class="material-icons">self_improvement</span><span class="nav-text">Therapy Sessions</span></a></li>
+                 <li><a href="#" id="patient-logout-button" data-tooltip="Logout"><span class="material-icons">door_back</span><span class="nav-text">Logout</span></a></li>
+             </ul></nav>
+        </aside>
+        <button class="mobile-sidebar-toggle" id="mobile-patient-nav-toggle" style="display: none;"><span class="material-icons">menu</span></button>
+
+        <main class="patient-main-content">
+             <div class="patient-header-bar">
+                <div class="header-title">
+                    <h1>Therapy Sessions</h1>
+                    <p>Music and guided exercises for calm and motor control.</p>
+                </div>
+                 <div class="header-icons">
+                    <span class="material-icons">search</span>
+                    <span class="material-icons">notifications</span>
+                </div>
+            </div>
+
+            <div class="therapy-page-grid">
+
+                <section class="card therapy-card music-therapy-card">
+                    <h2><span class="material-icons card-title-icon">music_note</span> Music Therapy</h2>
+                    <p>Serenor can automatically play calming music based on your tremor levels.</p>
+                    <div class="music-player-controls">
+                        <div class="platform-select">
+                            <label for="music-platform">Platform:</label>
+                            <select id="music-platform">
+                                <option value="spotify">Spotify</option>
+                                <option value="youtube">YouTube Music</option>
+                                <option value="internal" selected>Serenor Calm Tracks</option>
+                            </select>
+                        </div>
+                        <div class="player-core">
+                             <img src="https://via.placeholder.com/60/E3F2FD/1E3561?text=♪" alt="Album Art" class="album-art">
+                             <div class="track-info">
+                                 <span class="track-title">Serene Ambient Flow</span>
+                                 <span class="track-artist">Serenor AI</span>
+                             </div>
+                             <div class="player-buttons">
+                                <button id="play-pause-button" class="player-button"><span class="material-icons">play_arrow</span></button>
+                            </div>
+                        </div>
+                        <div class="volume-control">
+                            <span class="material-icons">volume_down</span>
+                            <input type="range" id="volume-slider" min="0" max="100" value="70" class="volume-slider">
+                            <span class="material-icons">volume_up</span>
+                        </div>
+                        <p class="auto-play-status">Auto-play based on tremor: <strong>ON</strong> <button class="btn-toggle-auto-play">Toggle</button></p>
+                    </div>
+                </section>
+
+                <section class="card therapy-card guided-exercises-card">
+                    <h2><span class="material-icons card-title-icon">directions_run</span> Guided Exercises</h2>
+                     <p>Select an exercise to begin.</p>
+                    <div class="exercise-list">
+                        <div class="exercise-item">
+                             <span class="material-icons exercise-icon">directions_walk</span>
+                             <div class="exercise-details">
+                                <strong>Rhythm-Based Walking</strong>
+                                <span>Improves gait and balance. (15 min)</span>
+                             </div>
+                             <button class="btn-primary btn-start-exercise">Start</button>
+                        </div>
+                         <div class="exercise-item">
+                             <span class="material-icons exercise-icon">fitness_center</span>
+                             <div class="exercise-details">
+                                <strong>Gentle Stretching</strong>
+                                <span>Reduces stiffness. (10 min)</span>
+                             </div>
+                             <button class="btn-primary btn-start-exercise">Start</button>
+                        </div>
+                         <div class="exercise-item">
+                             <span class="material-icons exercise-icon">airline_seat_recline_normal</span>
+                             <div class="exercise-details">
+                                <strong>Mindful Breathing</strong>
+                                <span>Calms the nervous system. (5 min)</span>
+                             </div>
+                             <button class="btn-primary btn-start-exercise">Start</button>
+                        </div>
+                    </div>
+                </section>
+
+                 <section class="card therapy-card session-history-card">
+                     <h2><span class="material-icons card-title-icon">history</span> Session History</h2>
+                    <div class="session-history">
+                        <div class="history-item">
+                            <span class="material-icons history-icon">music_note</span>
+                            <div class="history-details">
+                                <strong>Music Session:</strong> Serene Ambient Flow
+                                <span>Oct 25, 10:15 AM (15 min) - Tremor decreased</span>
+                            </div>
+                        </div>
+                        <div class="history-item">
+                             <span class="material-icons history-icon">directions_walk</span>
+                             <div class="history-details">
+                                <strong>Exercise:</strong> Rhythm-Based Walking
+                                <span>Oct 24, 09:00 AM (20 min)</span>
+                            </div>
+                        </div>
+                         <p id="no-history-msg" style="display: none; text-align: center; color: #777;">No sessions recorded yet.</p>
+                         <a href="#" class="view-all-link">View Full History</a>
+                    </div>
+                </section>
+
+            </div> <button class="patient-sos-button" id="sos-button"><span class="material-icons">warning</span> SOS</button>
+        </main>
+    </div>
+    <script src="patient_common.js" defer></script>
+    </body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Serenor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page-body"> <div class="login-page-container">
+    <div class="login-header">
+        <img src="generated-image-removebg-preview.png" alt="Serenor Logo" class="login-logo">
+        <p class="login-tagline">Because every tremor tells a story, we listen with care.</p>
+    </div>
+
+    <div class="login-form-card">
+        <h2 class="login-title">Sign In to Serenor</h2>
+
+        <p class="form-error" id="form-error-message"></p>
+
+        <form id="login-form">
+            <div class="form-group role-selection-login">
+              <label>Sign in as:</label>
+              <div class="role-options-login">
+                <input type="radio" id="role-patient-login" name="role" value="patient" checked>
+                <label for="role-patient-login">Patient</label>
+                <input type="radio" id="role-caretaker-login" name="role" value="caretaker">
+                <label for="role-caretaker-login">Caretaker</label>
+                <input type="radio" id="role-doctor-login" name="role" value="doctor">
+                <label for="role-doctor-login">Doctor</label>
+              </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required placeholder="you@example.com">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required placeholder="Enter your password">
+            </div>
+
+            <div class="form-group conditional-field" id="caretaker-field" style="display: none;">
+                <label for="patient-id">Patient Name / ID to Monitor</label>
+                <input type="text" id="patient-id" name="patient-id" placeholder="Enter Patient's Name or ID">
+            </div>
+
+            <div class="form-group conditional-field" id="doctor-field" style="display: none;">
+                <label for="patient-select-login">Select Patient to View</label>
+                <select id="patient-select-login" name="patient-select-login">
+                    <option value="">-- Loading patients... --</option>
+                    </select>
+            </div>
+
+            <button type="submit" class="btn-login">Login</button>
+        </form>
+
+        <div class="login-links-bottom">
+            <a href="#">Forgot Password?</a>
+            <span>|</span>
+            <a href="signup.html">Don't have an account? Sign Up</a>
+        </div>
+    </div>
+</div>
+
+<script src="login.js" defer></script>
+</body>
+</html>
