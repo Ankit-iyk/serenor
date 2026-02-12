@@ -6,8 +6,22 @@
     <title>Patient Dashboard - Serenor</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
 </head>
-<body class="patient-dashboard-body"> <div class="patient-dashboard-shell">
+<body class="patient-dashboard-body"> <div class="patient-mobile-header">
+        <button class="mobile-sidebar-toggle-v2" id="mobile-patient-nav-toggle">
+             <span class="material-icons">menu</span>
+        </button>
+        <div class="mobile-logo-v2">
+            <img src="generated-image-removebg-preview.png" alt="Serenor Icon">
+            <span>Serenor</span>
+        </div>
+        <span class="material-icons">notifications</span>
+    </div>
+
+    <div class="patient-dashboard-shell">
 
         <aside class="patient-sidebar" id="patient-sidebar">
             <div class="sidebar-logo">
@@ -15,110 +29,64 @@
             </div>
             <nav class="patient-sidebar-nav">
                 <ul>
-                    <li>
-                        <a href="patient_dashboard.html" class="active" data-tooltip="Dashboard">
-                            <span class="material-icons">home</span>
-                            <span class="nav-text">Dashboard</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="patient_medicine.html" data-tooltip="Medicine Alerts">
-                            <span class="material-icons">medication</span>
-                            <span class="nav-text">Medicine Alerts</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="patient_assistant.html" data-tooltip="AI Assistant">
-                            <span class="material-icons">smart_toy</span>
-                            <span class="nav-text">AI Assistant</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="patient_appointments.html" data-tooltip="Appointments">
-                            <span class="material-icons">event</span>
-                            <span class="nav-text">Appointments</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="patient_therapy.html" data-tooltip="Therapy Sessions">
-                            <span class="material-icons">self_improvement</span>
-                            <span class="nav-text">Therapy Sessions</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#" id="patient-logout-button" data-tooltip="Logout">
-                            <span class="material-icons">door_back</span>
-                            <span class="nav-text">Logout</span>
-                        </a>
-                    </li>
+                    <li><a href="patient_dashboard.html" class="active" data-tooltip="Dashboard"><span class="material-icons">home</span></a></li>
+                    <li><a href="patient_medicine.html" data-tooltip="Medicine Alerts"><span class="material-icons">medication</span></a></li>
+                    <li><a href="patient_assistant.html" data-tooltip="AI Assistant"><span class="material-icons">smart_toy</span></a></li>
+                    <li><a href="patient_appointments.html" data-tooltip="Appointments"><span class="material-icons">event</span></a></li>
+                    <li><a href="patient_therapy.html" data-tooltip="Therapy Sessions"><span class="material-icons">self_improvement</span></a></li>
+                    <li class="logout-item"><a href="#" id="patient-logout-button" data-tooltip="Logout"><span class="material-icons">exit_to_app</span></a></li>
                 </ul>
             </nav>
         </aside>
 
-         <button class="mobile-sidebar-toggle" id="mobile-patient-nav-toggle" style="display: none;">
-             <span class="material-icons">menu</span>
-        </button>
-
         <main class="patient-main-content">
 
-            <div class="patient-header-bar">
+            <header class="patient-header-bar">
                 <div class="header-title">
                     <h1>Health Overview</h1>
                     <p id="current-date">Loading date...</p>
                 </div>
                 <div class="header-icons">
-                    <span class="material-icons">search</span>
-                    <span class="material-icons">notifications</span>
+                    <button class="icon-button"><span class="material-icons">search</span></button>
+                    <button class="icon-button"><span class="material-icons">notifications</span></button>
                 </div>
-            </div>
+            </header>
 
-            <div class="patient-metrics-grid">
-                <div class="metric-card">
+            <div class="patient-metrics-grid v3">
+                <div class="metric-card v3">
                     <div class="metric-icon heart">❤</div>
-                    <div class="metric-details">
-                        <p class="metric-label">Heart Rate</p>
-                        <h2 class="metric-value"><span id="heart-rate-value">--</span> <span class="unit">bpm</span></h2>
-                        <span class="metric-status status-normal">Normal</span>
-                    </div>
-                    <div class="mini-graph" id="hr-mini-graph"></div>
+                    <p class="metric-label">Heart Rate</p>
+                    <h2 class="metric-value"><span id="heart-rate-value">--</span> <span class="unit">bpm</span></h2>
+                    <span class="metric-status status-normal">Normal</span>
                 </div>
-                 <div class="metric-card">
+                 <div class="metric-card v3">
                     <div class="metric-icon temp">🌡️</div>
-                    <div class="metric-details">
-                        <p class="metric-label">Body Temperature</p>
-                        <h2 class="metric-value"><span id="temp-value">--</span> <span class="unit">°C</span></h2>
-                        <span class="metric-status status-normal">Normal</span>
-                    </div>
-                    <div class="mini-graph" id="temp-mini-graph"></div>
+                    <p class="metric-label">Body Temperature</p>
+                    <h2 class="metric-value"><span id="temp-value">--</span> <span class="unit">°C</span></h2>
+                    <span class="metric-status status-normal">Normal</span>
                 </div>
-                 <div class="metric-card">
+                 <div class="metric-card v3">
                     <div class="metric-icon o2">💧</div>
-                    <div class="metric-details">
-                        <p class="metric-label">O₂ Level</p>
-                        <h2 class="metric-value"><span id="o2-value">--</span> <span class="unit">%</span></h2>
-                        <span class="metric-status status-normal">Normal</span>
-                    </div>
-                     <div class="mini-graph" id="o2-mini-graph"></div>
+                    <p class="metric-label">O₂ Level</p>
+                    <h2 class="metric-value"><span id="o2-value">--</span> <span class="unit">%</span></h2>
+                    <span class="metric-status status-normal">Normal</span>
                 </div>
-                <div class="metric-card">
-                    <div class="metric-icon sugar">🍬</div> <div class="metric-details">
-                        <p class="metric-label">Blood Sugar</p>
-                        <h2 class="metric-value"><span id="sugar-value">--</span> <span class="unit">mg/dL</span></h2>
-                        <span class="metric-status status-normal">Normal</span>
-                    </div>
-                    <div class="mini-graph" id="sugar-mini-graph"></div>
+                <div class="metric-card v3">
+                    <div class="metric-icon sugar">🍬</div>
+                    <p class="metric-label">Blood Sugar</p>
+                    <h2 class="metric-value"><span id="sugar-value">--</span> <span class="unit">mg/dL</span></h2>
+                    <span class="metric-status status-normal">Normal</span>
                 </div>
-                 <div class="metric-card">
-                    <div class="metric-icon tremor">✋</div> <div class="metric-details">
-                        <p class="metric-label">Tremor Freq</p>
-                        <h2 class="metric-value"><span id="tremor-value">--</span> <span class="unit">Hz</span></h2>
-                        <span class="metric-status status-normal">Mild</span>
-                    </div>
-                    <div class="mini-graph" id="tremor-mini-graph"></div>
+                 <div class="metric-card v3">
+                    <div class="metric-icon tremor">✋</div>
+                    <p class="metric-label">Tremor Freq</p>
+                    <h2 class="metric-value"><span id="tremor-value">--</span> <span class="unit">Hz</span></h2>
+                    <span class="metric-status status-mild">Mild</span>
                 </div>
             </div>
 
-            <div class="patient-central-graph card"> <div class="graph-header">
+            <div class="patient-central-graph card-v2">
+                 <div class="graph-header">
                     <h2>Health Activity Growth</h2>
                     <select id="graph-filter">
                         <option value="day">Day</option>
@@ -128,19 +96,9 @@
                 </div>
                 <div class="patient-graph-container">
                      <canvas id="healthChart"></canvas>
-                     <p id="chart-placeholder-text" style="text-align:center; color:#999; position:absolute; top: 50%; left:50%; transform: translate(-50%, -50%); display: none;">Chart will load here</p>
                 </div>
             </div>
-
-             <div class="card improvement-summary-card">
-                 <p>Overall improvement this week <strong style="color: #4CAF50;">+12%</strong>. Keep meds consistent and continue therapy.</p>
-            </div>
-
-
-            <div class="patient-tagline-card">
-                Because every tremor tells a story, we listen with care.
-            </div>
-
+            
             <button class="patient-sos-button" id="sos-button">
                 <span class="material-icons">warning</span> SOS
             </button>

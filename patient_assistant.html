@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant - Serenor</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body class="patient-dashboard-body"> <div class="patient-mobile-header">
+        <button class="mobile-sidebar-toggle-v2" id="mobile-patient-nav-toggle">
+             <span class="material-icons">menu</span>
+        </button>
+        <div class="mobile-logo-v2">
+            <img src="generated-image-removebg-preview.png" alt="S">
+            <span>AI Assistant</span>
+        </div>
+        <span class="material-icons">notifications</span>
+    </div>
+
+    <div class="patient-dashboard-shell">
+        <aside class="patient-sidebar" id="patient-sidebar">
+            <div class="sidebar-logo">
+                <img src="generated-image-removebg-preview.png" alt="Serenor Icon">
+            </div>
+            <nav class="patient-sidebar-nav">
+                <ul>
+                    <li><a href="patient_dashboard.html" data-tooltip="Dashboard"><span class="material-icons">home</span></a></li>
+                    <li><a href="patient_medicine.html" data-tooltip="Medicine Alerts"><span class="material-icons">medication</span></a></li>
+                    <li><a href="patient_assistant.html" class="active" data-tooltip="AI Assistant"><span class="material-icons">smart_toy</span></a></li>
+                    <li><a href="patient_appointments.html" data-tooltip="Appointments"><span class="material-icons">event</span></a></li>
+                    <li><a href="patient_therapy.html" data-tooltip="Therapy Sessions"><span class="material-icons">self_improvement</span></a></li>
+                    <li class="logout-item"><a href="#" id="patient-logout-button" data-tooltip="Logout"><span class="material-icons">exit_to_app</span></a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="patient-main-content">
+            <header class="patient-header-bar">
+                <div class="header-title">
+                    <h1>AI Assistant</h1>
+                    <p>Your guide for health, motivation, and support.</p>
+                </div>
+                <div class="header-icons">
+                    <button class="icon-button"><span class="material-icons">search</span></button>
+                    <button class="icon-button"><span class="material-icons">notifications</span></button>
+                </div>
+            </header>
+
+            <div class="card-v2 ai-assistant-container">
+                <div class="chat-display-area" id="chat-display">
+                    <div class="chat-bubble assistant">Hello! How are you feeling today? Remember your therapy session is scheduled for 3 PM.</div>
+                    <div class="chat-bubble user">Feeling a bit tired.</div>
+                    <div class="chat-bubble assistant">I understand. Your heart rate seems stable. Perhaps a short walk or some calming music could help? Your tremor frequency is slightly elevated right now, so I've started a gentle music session.</div>
+                    </div>
+                
+                <div class="vitals-peek-panel">
+                    <h4>Current Vitals</h4>
+                    <p>❤ HR: <span id="peek-hr">85</span> bpm</p>
+                    <p>✋ Tremor: <span id="peek-tremor">1.7</span> Hz</p>
+                    <p>💧 O₂: <span id="peek-o2">97</span>%</p>
+                </div>
+                
+                <div class="chat-input-area">
+                    <input type="text" id="chat-input" placeholder="Ask me anything...">
+                    <button id="chat-send-button" class="chat-button"><span class="material-icons">send</span></button>
+                    <button id="chat-mic-button" class="chat-button"><span class="material-icons">mic</span></button>
+                </div>
+            </div>
+            
+            <button class="patient-sos-button" id="sos-button">
+                <span class="material-icons">warning</span> SOS
+            </button>
+        </main>
+    </div>
+    
+    <script src="patient_common.js" defer></script>
+    </body>
+</html>

@@ -1,155 +1,97 @@
-// --- Patient Dashboard Specific Logic ---
+// --- Patient Dashboard Specific Logic (V3 - Green/Beige Theme) ---
 document.addEventListener('DOMContentLoaded', () => {
-    // NOTE: Auth check, Logout, Sidebar Active state, SOS are handled by patient_common.js
-    // currentUser should be available from patient_common.js if logged in
-
+    // Auth check, Logout, Sidebar Active state are handled by patient_common.js
+    
     if (!window.currentUser) {
         console.error("User not authenticated or common script failed. Cannot load dashboard data.");
-        // Optionally display an error message on the page
-        return; // Stop if authentication failed in common script
+        return; 
     }
+    
+    const user = window.currentUser;
 
-    // --- 1. Set Current Date ---
+    // --- 1. Set Welcome Message & Date ---
+    const greetElement = document.querySelector('.patient-header-bar .header-title h1');
+    if (greetElement) {
+        greetElement.textContent = `Health Overview`;
+    }
     const dateElement = document.getElementById('current-date');
     if (dateElement) {
         const today = new Date();
         const options = { year: 'numeric', month: 'long', day: 'numeric' };
-        try {
-            dateElement.textContent = today.toLocaleDateString(undefined, options); // Use browser's locale
-        } catch (e) {
-            console.error("Error formatting date:", e);
-            dateElement.textContent = today.toDateString(); // Fallback
-        }
-    } else {
-        console.warn("Current date element not found.");
+        dateElement.textContent = today.toLocaleDateString(undefined, options);
     }
-
-    // --- 2. Update Metric Placeholders (Dummy Data) ---
-    // Function to update a metric card safely
+    
+    // --- 2. Update Metric Placeholders (Dummy Data from image) ---
     const updateMetric = (id, value) => {
         const element = document.getElementById(id);
-        if (element) {
-            element.textContent = value;
-        } else {
-            console.warn(`Metric element with ID '${id}' not found.`);
-        }
+        if (element) element.textContent = value;
     };
-
-    // Simulate fetching data - replace with actual API calls
-    updateMetric('heart-rate-value', Math.floor(Math.random() * 20 + 70)); // Example: 70-90 bpm
-    updateMetric('temp-value', (Math.random() * 1 + 36.5).toFixed(1)); // Example: 36.5-37.5 °C
-    updateMetric('o2-value', Math.floor(Math.random() * 3 + 96)); // Example: 96-99 %
-    updateMetric('sugar-value', Math.floor(Math.random() * 30 + 80)); // Example: 80-110 mg/dL
-    updateMetric('tremor-value', (Math.random() * 1 + 1).toFixed(1)); // Example: 1.0-2.0 Hz
-    // Add logic to update status tags based on values if needed
-
+    updateMetric('heart-rate-value', '84');
+    updateMetric('temp-value', '36.7');
+    updateMetric('o2-value', '98');
+    updateMetric('sugar-value', '91');
+    updateMetric('tremor-value', '1.0');
 
     // --- 3. Initialize Chart.js ---
     const ctx = document.getElementById('healthChart');
-    const placeholderText = document.getElementById('chart-placeholder-text');
-    let healthChartInstance = null; // To store the chart instance
-
-    // Function to update or create the chart
-    function renderHealthChart(filter = 'week') {
-         if (!ctx) {
-             console.warn("Canvas element for chart not found.");
-             if (placeholderText) {
-                 placeholderText.textContent = "Chart canvas not found.";
-                 placeholderText.style.display = 'block';
-             }
-             return;
-         }
-         if (placeholderText) placeholderText.style.display = 'none'; // Hide placeholder
-
-
-        // Simulate fetching data based on filter
-        let chartLabels, chartDataPoints;
-        if (filter === 'day') {
-            chartLabels = ['6am', '9am', '12pm', '3pm', '6pm', '9pm'];
-            chartDataPoints = chartLabels.map(() => Math.floor(Math.random() * 20 + 70));
-        } else if (filter === 'month') {
-             chartLabels = ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
-             chartDataPoints = chartLabels.map(() => Math.floor(Math.random() * 25 + 65));
-        } else { // Default to week
-            chartLabels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-            chartDataPoints = chartLabels.map(() => Math.floor(Math.random() * 20 + 70));
-        }
-
+    if (ctx) {
+        // Data from the screenshot
         const chartData = {
-            labels: chartLabels,
+            labels: ['72', '74', '76', '78', '80', '82', '84', '86', '88'], // Placeholder X-axis
             datasets: [{
-                label: 'Heart Rate Trend', // Change label based on data if needed
-                data: chartDataPoints,
-                borderColor: '#1E3561', // Navy
+                label: 'Health Activity',
+                data: [75, 76, 74, 79, 83, 88, 87, 83, 74], // Data points from graph
+                borderColor: '#1E3561', // Navy Blue line
                 backgroundColor: 'rgba(30, 53, 97, 0.1)', // Light navy fill
-                borderWidth: 2,
+                borderWidth: 3,
                 fill: true,
-                tension: 0.4 // Smooth curves
+                tension: 0.4, // Smooth curves
+                pointBackgroundColor: '#1E3561',
+                pointBorderColor: '#fff',
+                pointBorderWidth: 2,
+                pointRadius: 5,
+                pointHoverRadius: 7
             }]
         };
-
-        const chartOptions = {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: {
-                y: {
-                    beginAtZero: false,
-                    grid: { color: '#eee' },
-                    ticks: { color: '#555' }
-                },
-                x: {
-                    grid: { display: false },
-                    ticks: { color: '#555' }
+        try {
+            const healthChart = new Chart(ctx, {
+                type: 'line',
+                data: chartData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 72,
+                            max: 88,
+                            grid: { color: '#f0f0f0' },
+                            ticks: { color: '#777', padding: 10 }
+                        },
+                        x: {
+                             grid: { display: false },
+                             ticks: { color: '#777', padding: 10 }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#1E3561',
+                            titleColor: '#fff',
+                            bodyColor: '#fff',
+                            padding: 10,
+                            cornerRadius: 6,
+                            callbacks: {
+                                label: function(context) {
+                                    return `Activity: ${context.formattedValue}`;
+                                }
+                            }
+                        }
+                    }
                 }
-            },
-            plugins: {
-                legend: { display: false },
-                tooltip: {
-                    backgroundColor: '#1E3561',
-                    titleColor: '#fff',
-                    bodyColor: '#fff',
-                    padding: 10,
-                    cornerRadius: 6
-                }
-            },
-            animation: { duration: 600, easing: 'easeOutQuart' }
-        };
-
-        // If chart exists, update it; otherwise, create it
-        if (healthChartInstance) {
-            healthChartInstance.data = chartData;
-            healthChartInstance.options = chartOptions; // Update options if they change
-            healthChartInstance.update();
-        } else {
-             try {
-                healthChartInstance = new Chart(ctx, {
-                    type: 'line',
-                    data: chartData,
-                    options: chartOptions
-                });
-            } catch (error) {
-                 console.error("Error initializing Chart.js:", error);
-                 if (placeholderText) {
-                     placeholderText.textContent = "Error loading chart.";
-                     placeholderText.style.display = 'block';
-                 }
-            }
+            });
+        } catch (e) {
+            console.error("Error initializing chart:", e);
         }
     }
-
-    // Initial chart render
-    renderHealthChart();
-
-    // Add filter functionality
-    const filterDropdown = document.getElementById('graph-filter');
-    if (filterDropdown) {
-        filterDropdown.addEventListener('change', (e) => {
-            const selectedValue = e.target.value;
-            console.log(`Chart filter changed to: ${selectedValue}. Updating chart...`);
-            renderHealthChart(selectedValue);
-        });
-    } else {
-        console.warn("Graph filter dropdown not found.");
-    }
-
 });
